@@ -1,23 +1,21 @@
-"""A tiny product-review dispatch from the snooze-button trenches."""
+"""A dawn betrayal, reviewed in one line."""
 
-from pathlib import Path
-
-SNOOZE_BLURB = "★★☆☆☆ Great at waking the whole building, terrible at accepting that the snooze button is my love language."
-CHARACTER_CEILING = 140
-
-
-def blurb_is_tight_enough(candidate: str) -> bool:
-    return 0 < len(candidate) < CHARACTER_CEILING and "\n" not in candidate
+PAST_SELF_VERDICT = (
+    "★☆☆☆☆ Past Me set this for 6 a.m. like a traitor; "
+    "Present Me woke up and immediately filed for divorce."
+)
 
 
-def publish_review() -> None:
-    assert blurb_is_tight_enough(SNOOZE_BLURB), "review blurb must stay under 140 characters"
-    if "★" not in SNOOZE_BLURB or "snooze" not in SNOOZE_BLURB.lower():
-        raise ValueError("a snooze-button review needs its stars and its snooze")
-    destination = Path("/output/entry.txt")
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text(SNOOZE_BLURB + "\n", encoding="utf-8")
-    print(SNOOZE_BLURB)
+def publish_review() -> str:
+    review = PAST_SELF_VERDICT.strip()
+    if not len(review) < 140:
+        raise ValueError(f"review too long: {len(review)} chars")
+    if "★" not in review:
+        raise ValueError("review needs its star rating")
+    with open("/output/entry.txt", "w", encoding="utf-8") as sink:
+        sink.write(review + "\n")
+    print(review)
+    return review
 
 
 if __name__ == "__main__":
